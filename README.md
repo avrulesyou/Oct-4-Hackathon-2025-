@@ -45,11 +45,9 @@ ecowallet/
 ├── ecowallet-backend/           # Python Flask Backend
 │   ├── app.py                   # Main Flask application
 │   ├── requirements.txt         # Python dependencies
-│   ├── database/
-│   │   └── users.json          # User data storage
-│   └── uploads/                # Receipt image storage
-│       ├── IMG_0726.png
-│       └── IMG_0727.png
+│   ├── .env.example             # Environment variable template
+│   ├── database/                # Runtime user data (created locally)
+│   └── uploads/                 # Receipt image storage (created locally)
 ├── ecowallet-frontend/          # Next.js Frontend
 │   ├── app/
 │   │   ├── page.tsx            # Main application component
@@ -101,11 +99,13 @@ ecowallet/
    ```
 
 4. **Set up environment variables**
-   Create a `.env` file in the backend directory:
+   Copy the example env file and add your Gemini API key. Never commit `.env`.
 
    ```bash
-   GEMINI_API_KEY=your_gemini_api_key_here
+   cp .env.example .env
    ```
+
+   Then edit `.env` and set `GEMINI_API_KEY` to your key.
 
 5. **Run the backend server**
    ```bash
@@ -140,7 +140,7 @@ ecowallet/
 - **Port**: 5001 (configurable in `app.py`)
 - **CORS**: Enabled for cross-origin requests
 - **File Upload**: Supports PNG, JPG, JPEG formats
-- **Database**: JSON file-based storage in `database/users.json`
+- **Database**: JSON file-based storage in `database/users.json` (created at runtime; not committed)
 
 ### Frontend Configuration
 
@@ -225,7 +225,7 @@ The system uses carefully crafted prompts to:
 
 - **File Validation**: Secure filename handling with Werkzeug
 - **CORS Configuration**: Proper cross-origin resource sharing
-- **Environment Variables**: API keys stored securely
+- **Environment Variables**: Copy `.env.example` to `.env` and keep API keys out of git
 - **Error Handling**: Comprehensive error catching and user feedback
 - **Input Sanitization**: Safe handling of user inputs
 
@@ -262,7 +262,7 @@ npm start
 
 ### Sample Data
 
-The project includes sample receipt images in `ecowallet-backend/uploads/` for testing purposes.
+Upload your own receipt images when testing. Runtime uploads and `database/users.json` stay local and are ignored by git.
 
 ## 🔮 Future Enhancements
 
