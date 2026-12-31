@@ -1,0 +1,12 @@
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Runtime user data and uploaded receipts (may contain personal data)
+ecowallet-backend/database/users.json
+ecowallet-backend/uploads/*
+!ecowallet-backend/uploads/.gitkeep
